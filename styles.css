@@ -43,6 +43,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -52,6 +54,19 @@ body {
   background: var(--white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.hero-grid > *,
+.fleet-grid > *,
+.service-panel > *,
+.epr-panel > *,
+.areas-grid > *,
+.impact-grid > *,
+.reviews-grid > *,
+.footer-grid > * {
+  min-width: 0;
 }
 
 img {
@@ -167,10 +182,60 @@ a {
   flex-shrink: 0;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
+.bp-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bp-logo-icon {
+  height: 36px;
+  width: auto;
+  display: block;
   flex-shrink: 0;
+}
+
+.bp-logo-wordmark {
+  height: 36px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 8px 13px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.bp-logo-footer .bp-logo-icon,
+.bp-logo-footer .bp-logo-wordmark {
+  height: 28px;
+}
+
+@media (max-width: 960px) {
+  .bp-logo-icon,
+  .bp-logo-wordmark {
+    height: 30px;
+  }
+}
+
+.brand-mark {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-mark svg,
+.brand-mark img {
+  height: 40px;
+  width: auto;
+  display: block;
 }
 
 .brand-text {
@@ -1141,10 +1206,12 @@ a {
   background: var(--white);
   border: 1.5px solid var(--slate-200);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 15px 13px;
   text-align: left;
   cursor: pointer;
   font-family: inherit;
+  min-width: 0;
+  overflow-wrap: break-word;
   transition: all 0.16s ease;
 }
 
@@ -1415,8 +1482,8 @@ a {
 /* ---------- Optional Audit Highlights Toggle (OFF by default for clean presentation) ---------- */
 .audit-toggle-bar {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 14px;
+  bottom: 14px;
   z-index: 400;
   display: flex;
   align-items: center;
@@ -1425,13 +1492,14 @@ a {
 
 .audit-toggle-btn {
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  background: var(--navy-900);
+  background: rgba(11, 34, 62, 0.9);
+  backdrop-filter: blur(8px);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-pill);
-  padding: 9px 15px;
+  padding: 7px 13px;
   box-shadow: var(--shadow-md);
   cursor: pointer;
 }
@@ -1498,25 +1566,50 @@ body.show-audit .audit-note {
     display: none;
   }
 
+  .topbar-inner {
+    padding: 7px 0;
+    gap: 6px;
+  }
+
   .topbar-epr {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     line-height: 1.35;
+    gap: 7px;
+  }
+
+  .topbar-pill {
+    font-size: 0.66rem;
+    padding: 2px 7px;
   }
 
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
   .brand-name {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
 
   .brand-sub {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
 
   .hero {
-    padding: 32px 0 44px;
+    padding: 28px 0 42px;
+  }
+
+  .hero-trust-row {
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+
+  .trust-badge {
+    font-size: 0.74rem;
+    padding: 6px 10px;
+  }
+
+  .quote-card {
+    padding: 20px 18px;
   }
 
   .hero-bullets {
@@ -1529,33 +1622,123 @@ body.show-audit .audit-note {
 
   .impact-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .impact-card {
-    padding: 15px;
+    padding: 14px 12px;
   }
 
   .impact-number {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
   }
 
   .epr-box {
-    padding: 24px 18px;
+    padding: 22px 16px;
   }
 
   .service-content {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
 
   .areas-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
-  .compare-table th,
+  .area-card {
+    padding: 12px 10px;
+  }
+
+  .area-card strong {
+    font-size: 0.9rem;
+  }
+
+  .area-card span {
+    font-size: 0.72rem;
+  }
+
+  /* Responsive stacked cards for comparison table — zero horizontal overflow on 390px! */
+  .compare-wrap {
+    overflow: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
   .compare-table td {
-    padding: 12px 12px;
-    font-size: 0.84rem;
+    display: block;
+    width: 100%;
+  }
+
+  .compare-table thead {
+    display: none;
+  }
+
+  .compare-table tbody tr {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .compare-table td {
+    padding: 11px 14px;
+    font-size: 0.86rem;
+    border-bottom: 1px solid var(--slate-100);
+  }
+
+  .compare-table td.col-feature,
+  .compare-table td.col-bp,
+  .compare-table td.col-other {
+    width: 100%;
+  }
+
+  .compare-table td.col-feature {
+    background: var(--navy-900);
+    color: var(--white);
+    font-size: 0.9rem;
+  }
+
+  .compare-table td.col-bp::before {
+    content: "BluPlanet Recycling (Local B-Corp)";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green-600);
+    margin-bottom: 3px;
+  }
+
+  .compare-table td.col-other::before {
+    content: "Typical National Waste Giants";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slate-500);
+    margin-bottom: 3px;
+  }
+
+  .site-footer {
+    padding-bottom: 58px;
+  }
+
+  .audit-toggle-bar {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .audit-toggle-btn {
+    font-size: 0.68rem;
+    padding: 6px 10px;
   }
 
   .footer-grid {
