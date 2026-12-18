@@ -165,4 +165,90 @@ document.addEventListener("DOMContentLoaded", () => {
       auditBtn.textContent = active ? "Audit Highlights: ON" : "Audit Highlights: OFF";
     });
   }
+
+  /* 8. Careers Page: Department Filters, One-Click Quick Apply & Collage HR Direct Routing Demo */
+  const jobFilters = document.querySelectorAll("[data-job-filter]");
+  const jobCards = document.querySelectorAll("[data-job-dept]");
+  const jobsCountEl = document.getElementById("jobsCount");
+
+  if (jobFilters.length && jobCards.length) {
+    jobFilters.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const selected = pill.getAttribute("data-job-filter");
+        jobFilters.forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle("is-active", active);
+          p.setAttribute("aria-pressed", String(active));
+        });
+        let visible = 0;
+        jobCards.forEach((card) => {
+          const match = selected === "all" || card.getAttribute("data-job-dept") === selected;
+          card.classList.toggle("is-hidden", !match);
+          if (match) visible += 1;
+        });
+        if (jobsCountEl) {
+          jobsCountEl.textContent = `Showing ${visible} open ${visible === 1 ? "position" : "positions"}`;
+        }
+      });
+    });
+  }
+
+  const quickApplyBtns = document.querySelectorAll("[data-quick-apply]");
+  const applyRoleSelect = document.getElementById("applyRole");
+  const applyCard = document.getElementById("quickApplyCard");
+  const applyNameInput = document.getElementById("applicantName");
+
+  if (quickApplyBtns.length && applyRoleSelect && applyCard) {
+    quickApplyBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const role = btn.getAttribute("data-quick-apply");
+        if (role) {
+          const matchOpt = Array.from(applyRoleSelect.options).find((o) => o.value === role);
+          if (matchOpt) applyRoleSelect.value = role;
+        }
+        applyCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        applyCard.classList.add("is-highlighted");
+        setTimeout(() => applyCard.classList.remove("is-highlighted"), 1800);
+        if (applyNameInput) {
+          setTimeout(() => applyNameInput.focus({ preventScroll: true }), 450);
+        }
+      });
+    });
+  }
+
+  const careersForm = document.getElementById("careersQuickApplyForm");
+  const careersModal = document.getElementById("careersModal");
+  const closeCareersModalBtn = document.getElementById("closeCareersModal");
+  const atsPayloadEl = document.getElementById("atsPayloadPreview");
+
+  if (careersForm && careersModal) {
+    careersForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(careersForm);
+      const payload = {
+        pipeline: "BluPlanet Calgary & Strathmore Direct Recruiting",
+        route: "Direct HTTPS Webhook -> Collage HR ATS (Zero SafeLinks / Zero third-party AI)",
+        target_role: fd.get("applyRole") || "Rear Load Truck Driver (Class 3)",
+        credentials: fd.get("applicantTicket") || "Class 3 w/ Air Brakes (Q)",
+        experience: fd.get("applicantExp") || "1-3 Years Experience",
+        applicant_name: "[Protected PII - Stored only in Collage HR]",
+        contact_channel: "[Protected PII - Direct TLS Transfer]",
+        availability_note: fd.get("applicantNote") ? "[Included in HR Ticket]" : "None provided",
+        source_tracking: "organic_careers_ga4_event_apply_submit",
+        turnstile_verified: true
+      };
+      if (atsPayloadEl) {
+        atsPayloadEl.textContent = JSON.stringify(payload, null, 2);
+      }
+      careersModal.classList.add("is-open");
+      careersForm.reset();
+    });
+  }
+
+  if (closeCareersModalBtn && careersModal) {
+    closeCareersModalBtn.addEventListener("click", () => careersModal.classList.remove("is-open"));
+    careersModal.addEventListener("click", (e) => {
+      if (e.target === careersModal) careersModal.classList.remove("is-open");
+    });
+  }
 });
